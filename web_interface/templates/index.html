@@ -1,0 +1,281 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoDevis Compiler</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero-banner">
+            <div class="hero-copy">
+                <span class="hero-kicker">Simple Compiler</span>
+                <h1>CoDevis</h1>
+                <p>Write code, compile it, see errors, apply fixes, and run the program in one place.</p>
+            </div>
+        </header>
+
+        <main class="studio-layout">
+            <section class="editor-column">
+                <div class="editor-card">
+                    <div class="section-heading">
+                        <span class="section-step">Code</span>
+                        <h2>Editor</h2>
+                        <p>Choose a language, write code, and press compile.</p>
+                    </div>
+
+                    <div class="editor-toolbar">
+                        <div class="field-group">
+                            <label for="language-select">Language</label>
+                            <select id="language-select">
+                                <option value="c" selected>C</option>
+                                <option value="cpp">C++</option>
+                                <option value="java">Java</option>
+                                <option value="python">Python</option>
+                            </select>
+                        </div>
+                        <div class="field-group">
+                            <label for="parser-select">Parser</label>
+                            <select id="parser-select">
+                                <option value="recursive_descent" selected>Recursive Descent</option>
+                                <option value="ll1">LL(1)</option>
+                                <option value="slr">SLR</option>
+                                <option value="clr">CLR</option>
+                            </select>
+                        </div>
+                        <div class="toolbar-actions">
+                            <button id="compile-btn" class="primary-btn">Compile</button>
+                            <button id="clear-btn" class="secondary-btn">Load Example</button>
+                        </div>
+                    </div>
+
+                    <div class="editor-stage">
+                        <label class="editor-label" for="code-editor">Source Code</label>
+                        <textarea id="code-editor" placeholder="Write your C, C++, Java, or Python code here...">#include &lt;stdio.h&gt;
+
+int main() {
+    int x = 10
+    printf("Hello, World!");
+    return 0;
+}</textarea>
+                    </div>
+
+                    <div class="input-card">
+                        <div class="mini-heading">
+                            <h3>Program Input</h3>
+                            <p>Optional input for programs that read user input.</p>
+                        </div>
+                        <textarea id="program-input" placeholder="Enter program input here... one line or multiple lines."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <section class="teaching-column">
+                <div class="teaching-stack">
+                    <div class="teaching-top-grid">
+                        <section class="teaching-card summary-card">
+                            <div class="section-heading compact">
+                                <span class="section-step">Status</span>
+                                <h2>Summary</h2>
+                                <p>See what passed and what needs attention.</p>
+                            </div>
+                            <div class="summary-topline">
+                                <div id="overall-status-badge" class="status-badge status-idle">Waiting For Compile</div>
+                                <div id="language-pill" class="language-pill">C</div>
+                            </div>
+                            <p id="summary-message" class="summary-message">Compile your code to turn this panel into a guided explanation of the compiler flow.</p>
+                            <div class="phase-chip-row">
+                                <button class="phase-chip chip-idle" data-phase-target="lexical" type="button">
+                                    <span class="chip-label">Lexical</span>
+                                    <span id="lexical-chip-count" class="chip-meta">Pending</span>
+                                </button>
+                                <button class="phase-chip chip-idle" data-phase-target="syntax" type="button">
+                                    <span class="chip-label">Syntax</span>
+                                    <span id="syntax-chip-count" class="chip-meta">Pending</span>
+                                </button>
+                                <button class="phase-chip chip-idle" data-phase-target="semantic" type="button">
+                                    <span class="chip-label">Semantic</span>
+                                    <span id="semantic-chip-count" class="chip-meta">Pending</span>
+                                </button>
+                                <button class="phase-chip chip-idle" data-phase-target="run" type="button">
+                                    <span class="chip-label">Run</span>
+                                    <span id="runtime-chip-count" class="chip-meta">Pending</span>
+                                </button>
+                            </div>
+                        </section>
+
+                        <section class="teaching-card problem-card">
+                            <div class="section-heading compact">
+                                <span class="section-step">Errors</span>
+                                <h2>Problems</h2>
+                                <p>Open any issue to understand it quickly.</p>
+                            </div>
+                            <div id="problem-overview" class="problem-overview empty-state-card">
+                                Compile your code to see the current compiler-phase issue and why it was raised.
+                            </div>
+                            <div id="problem-list" class="problem-list"></div>
+                        </section>
+
+                        <section class="teaching-card fix-card">
+                            <div class="section-heading compact">
+                                <span class="section-step">Fix</span>
+                                <h2>Suggested Fix</h2>
+                                <p>Review the suggestion, then apply it if it looks right.</p>
+                            </div>
+                            <div id="explanation-content" class="fix-shell empty-state-card">
+                                Choose a problem card to load the best automatic fix.
+                            </div>
+                        </section>
+                    </div>
+
+                    <section class="teaching-card explorer-card">
+                        <div class="explorer-header">
+                            <div class="section-heading compact no-space">
+                                <span class="section-step">Details</span>
+                                <h2>Compiler Phases</h2>
+                                <p>Use these tabs only when you want more detail.</p>
+                            </div>
+                            <div id="phase-focus-note" class="phase-focus-note">Compile your code to fill these tabs with details.</div>
+                        </div>
+
+                        <div class="phase-tabs" role="tablist" aria-label="Compiler phases">
+                            <button class="phase-tab active" id="phase-tab-lexical" data-phase="lexical" role="tab" aria-selected="true" type="button">Lexical Analysis</button>
+                            <button class="phase-tab" id="phase-tab-syntax" data-phase="syntax" role="tab" aria-selected="false" type="button">Syntax Analysis</button>
+                            <button class="phase-tab" id="phase-tab-semantic" data-phase="semantic" role="tab" aria-selected="false" type="button">Semantic Analysis</button>
+                            <button class="phase-tab" id="phase-tab-run" data-phase="run" role="tab" aria-selected="false" type="button">Run Result</button>
+                        </div>
+
+                        <div class="phase-panel-shell">
+                            <article id="phase-panel-lexical" class="phase-panel active" role="tabpanel" aria-labelledby="phase-tab-lexical">
+                                <div class="phase-grid">
+                                    <section class="phase-section">
+                                        <h3>Input</h3>
+                                        <div id="lexical-input" class="phase-section-body phase-code-block">Compile code to preview the raw source entering lexical analysis.</div>
+                                    </section>
+                                    <section class="phase-section">
+                                        <h3>What This Phase Does</h3>
+                                        <div id="lexical-process" class="phase-section-body phase-copy"></div>
+                                    </section>
+                                    <section class="phase-section wide-section">
+                                        <h3>Output</h3>
+                                        <div id="lexical-output" class="phase-section-body phase-visual-body"></div>
+                                    </section>
+                                    <section class="phase-section wide-section">
+                                        <h3>Errors Found Here</h3>
+                                        <div id="lexical-errors" class="phase-section-body phase-error-body"></div>
+                                    </section>
+                                </div>
+                            </article>
+
+                            <article id="phase-panel-syntax" class="phase-panel" role="tabpanel" aria-labelledby="phase-tab-syntax" hidden>
+                                <div class="phase-grid">
+                                    <section class="phase-section">
+                                        <h3>Input</h3>
+                                        <div id="syntax-input" class="phase-section-body phase-visual-body"></div>
+                                    </section>
+                                    <section class="phase-section">
+                                        <h3>What This Phase Does</h3>
+                                        <div id="syntax-process" class="phase-section-body phase-copy"></div>
+                                    </section>
+                                    <section class="phase-section wide-section">
+                                        <h3>Output</h3>
+                                        <div id="syntax-output" class="phase-section-body phase-visual-body"></div>
+                                    </section>
+                                    <section class="phase-section wide-section">
+                                        <h3>Errors Found Here</h3>
+                                        <div id="syntax-errors" class="phase-section-body phase-error-body"></div>
+                                    </section>
+                                </div>
+                            </article>
+
+                            <article id="phase-panel-semantic" class="phase-panel" role="tabpanel" aria-labelledby="phase-tab-semantic" hidden>
+                                <div class="phase-grid">
+                                    <section class="phase-section">
+                                        <h3>Input</h3>
+                                        <div id="semantic-input" class="phase-section-body phase-visual-body"></div>
+                                    </section>
+                                    <section class="phase-section">
+                                        <h3>What This Phase Does</h3>
+                                        <div id="semantic-process" class="phase-section-body phase-copy"></div>
+                                    </section>
+                                    <section class="phase-section wide-section">
+                                        <h3>Output</h3>
+                                        <div id="semantic-output" class="phase-section-body phase-visual-body"></div>
+                                    </section>
+                                    <section class="phase-section wide-section">
+                                        <h3>Errors Found Here</h3>
+                                        <div id="semantic-errors" class="phase-section-body phase-error-body"></div>
+                                    </section>
+                                </div>
+                            </article>
+
+                            <article id="phase-panel-run" class="phase-panel" role="tabpanel" aria-labelledby="phase-tab-run" hidden>
+                                <div class="phase-grid run-grid">
+                                    <section class="phase-section">
+                                        <h3>Input</h3>
+                                        <div id="run-input" class="phase-section-body phase-code-block">Compile code to see what enters the execution stage.</div>
+                                    </section>
+                                    <section class="phase-section">
+                                        <h3>What This Stage Does</h3>
+                                        <div id="run-process" class="phase-section-body phase-copy"></div>
+                                    </section>
+                                    <section class="phase-section wide-section">
+                                        <h3>Program Output</h3>
+                                        <div class="phase-section-body run-output-shell">
+                                            <div id="runtime-status" class="runtime-status">Compile correct code to see program output.</div>
+                                            <pre id="runtime-output">No output yet...</pre>
+                                        </div>
+                                    </section>
+                                    <section class="phase-section wide-section">
+                                        <h3>Run Notes</h3>
+                                        <div id="run-errors" class="phase-section-body phase-error-body"></div>
+                                    </section>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <button id="chatbot-toggle" class="chatbot-fab" aria-label="Open chatbot" title="Open chatbot">Tutor</button>
+
+    <aside id="chatbot-drawer" class="chatbot-drawer chatbot-closed">
+        <div class="chatbot-shell">
+            <div class="chatbot-header">
+                <div>
+                    <h2>Compiler Tutor</h2>
+                    <p id="chatbot-context-note">Ask about the current phase or the selected error.</p>
+                </div>
+                <button id="chatbot-close" class="chatbot-close" aria-label="Close chatbot">Close</button>
+            </div>
+
+            <div id="chatbot-suggestions" class="chatbot-suggestions">
+                <button class="chip" data-chat-prompt="Visualize lexical phase for my current code">Lexical</button>
+                <button class="chip" data-chat-prompt="Visualize syntax phase for my current code">Syntax</button>
+                <button class="chip" data-chat-prompt="Visualize semantic phase for my current code">Semantic</button>
+                <button class="chip" data-chat-prompt="Give me a compiler phase overview for my current code">Overview</button>
+            </div>
+
+            <div id="chatbot-messages" class="chatbot-messages">
+                <div class="chatbot-message bot">
+                    <div class="message-bubble">
+                        <h3>Compiler Tutor</h3>
+                        <p>I can explain lexical, syntax, and semantic phases for the code in the editor and help you walk through the compiler pipeline step by step for C, C++, Java, and Python.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chatbot-input-row">
+                <input id="chatbot-input" type="text" placeholder="Ask about the current phase or compiler behavior">
+                <button id="chatbot-send">Send</button>
+            </div>
+        </div>
+    </aside>
+
+    <script src="/static/js/script.js"></script>
+    <script src="/static/js/chatbot.js"></script>
+</body>
+</html>

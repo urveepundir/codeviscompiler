@@ -1,0 +1,34 @@
+CXX = g++
+CXXFLAGS = -Wall -Wextra -std=c++17 -Iinclude
+TARGET = compiler_java.exe
+SRCDIR = src
+INCDIR = include
+
+SOURCES = main.cpp $(SRCDIR)/token.cpp $(SRCDIR)/lexer.cpp $(SRCDIR)/parser.cpp $(SRCDIR)/semantic.cpp
+OBJECTS = main.o token.o lexer.o parser.o semantic.o
+
+$(TARGET): $(OBJECTS)
+	$(CXX) $(OBJECTS) -o $(TARGET)
+
+main.o: main.cpp $(INCDIR)/token.h $(INCDIR)/lexer.h $(INCDIR)/parser.h $(INCDIR)/semantic.h
+	$(CXX) $(CXXFLAGS) -c main.cpp
+
+token.o: $(SRCDIR)/token.cpp $(INCDIR)/token.h
+	$(CXX) $(CXXFLAGS) -c $(SRCDIR)/token.cpp
+
+lexer.o: $(SRCDIR)/lexer.cpp $(INCDIR)/lexer.h $(INCDIR)/token.h
+	$(CXX) $(CXXFLAGS) -c $(SRCDIR)/lexer.cpp
+
+parser.o: $(SRCDIR)/parser.cpp $(INCDIR)/parser.h $(INCDIR)/token.h
+	$(CXX) $(CXXFLAGS) -c $(SRCDIR)/parser.cpp
+
+semantic.o: $(SRCDIR)/semantic.cpp $(INCDIR)/semantic.h $(INCDIR)/token.h
+	$(CXX) $(CXXFLAGS) -c $(SRCDIR)/semantic.cpp
+
+clean:
+	del *.o $(TARGET)
+
+run: $(TARGET)
+	$(TARGET)
+
+.PHONY: clean run

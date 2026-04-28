@@ -1,0 +1,49 @@
+CC = gcc
+CFLAGS = -Wall -Iinclude
+TARGET = compiler.exe
+SRCDIR = src
+INCDIR = include
+
+SOURCES = main.c $(SRCDIR)/token.c $(SRCDIR)/lexer.c $(SRCDIR)/parser.c $(SRCDIR)/parser_strategies.c $(SRCDIR)/parser_ll1.c $(SRCDIR)/parser_slr.c $(SRCDIR)/parser_clr.c $(SRCDIR)/semantic.c $(SRCDIR)/preprocessor.c
+OBJECTS = main.o token.o lexer.o parser.o parser_strategies.o parser_ll1.o parser_slr.o parser_clr.o semantic.o preprocessor.o
+
+$(TARGET): $(OBJECTS)
+	$(CC) $(OBJECTS) -o $(TARGET)
+
+main.o: main.c $(INCDIR)/lexer.h $(INCDIR)/parser.h $(INCDIR)/semantic.h $(INCDIR)/preprocessor.h
+	$(CC) $(CFLAGS) -c main.c
+
+token.o: $(SRCDIR)/token.c $(INCDIR)/token.h
+	$(CC) $(CFLAGS) -c $(SRCDIR)/token.c
+
+lexer.o: $(SRCDIR)/lexer.c $(INCDIR)/lexer.h $(INCDIR)/token.h
+	$(CC) $(CFLAGS) -c $(SRCDIR)/lexer.c
+
+parser.o: $(SRCDIR)/parser.c $(INCDIR)/parser.h $(INCDIR)/token.h
+	$(CC) $(CFLAGS) -c $(SRCDIR)/parser.c
+
+parser_strategies.o: $(SRCDIR)/parser_strategies.c $(INCDIR)/parser_passes.h $(INCDIR)/parser.h
+	$(CC) $(CFLAGS) -c $(SRCDIR)/parser_strategies.c
+
+parser_ll1.o: $(SRCDIR)/parser_ll1.c $(INCDIR)/parser.h
+	$(CC) $(CFLAGS) -c $(SRCDIR)/parser_ll1.c
+
+parser_slr.o: $(SRCDIR)/parser_slr.c $(INCDIR)/parser.h
+	$(CC) $(CFLAGS) -c $(SRCDIR)/parser_slr.c
+
+parser_clr.o: $(SRCDIR)/parser_clr.c $(INCDIR)/parser.h
+	$(CC) $(CFLAGS) -c $(SRCDIR)/parser_clr.c
+
+semantic.o: $(SRCDIR)/semantic.c $(INCDIR)/semantic.h $(INCDIR)/parser.h
+	$(CC) $(CFLAGS) -c $(SRCDIR)/semantic.c
+
+preprocessor.o: $(SRCDIR)/preprocessor.c $(INCDIR)/preprocessor.h
+	$(CC) $(CFLAGS) -c $(SRCDIR)/preprocessor.c
+
+clean:
+	del *.o $(TARGET)
+
+run: $(TARGET)
+	$(TARGET)
+
+.PHONY: clean run

@@ -1,0 +1,73 @@
+print("Sample 1: Correct Python program")
+
+def main():
+    value = 10
+    total = value + 5
+    print("Total =", total)
+
+main()
+
+
+def main()
+    value = 10
+    print("Sample 2: Missing colon", value)
+
+main()
+
+
+def main():
+print("Sample 3: Indentation error")
+
+main()
+
+
+def main():
+    print("Sample 4: Undeclared variable")
+    print(user_name)
+
+main()
+
+
+def main():
+    print("Sample 5: Variable used before assignment")
+    total = value + 5
+    print(total)
+
+main()
+
+
+def main():
+    print("Sample 6: Division by zero")
+    result = 10 / 0
+    print(result)
+
+main()
+
+
+def main():
+    message = "Hello Python
+    print("Sample 7:", message)
+
+main()
+
+
+def main():
+    numbers = [1, 2, 3
+    print("Sample 8:", numbers)
+
+main()
+
+
+def main():
+    result = 10 +
+    print("Sample 9:", result)
+
+main()
+
+
+def main():
+    print("Sample 10: Another correct Python program")
+    for item in range(3):
+        print("Item =", item)
+
+main()

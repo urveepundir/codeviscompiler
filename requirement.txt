@@ -1,0 +1,62 @@
+Project Terminal Commands
+=========================
+
+Use these commands in PowerShell from the project root:
+
+Root folder:
+cd c:\Users\acer\Downloads\vscode-20260423T172531Z-3-001
+
+
+C Compiler
+----------
+cd compiler_core
+mingw32-make -f MakeFile
+Get-Content test.c | .\compiler.exe
+
+Alternative direct build:
+gcc -Wall -Iinclude main.c src\token.c src\lexer.c src\parser.c src\semantic.c src\preprocessor.c -o compiler.exe
+
+
+C++ Compiler
+------------
+cd compiler_cpp
+mingw32-make -f MakeFile
+Get-Content test.cpp | .\compiler_cpp.exe
+
+Alternative direct build:
+g++ -Wall -Iinclude main.cpp src\token.cpp src\lexer.cpp src\parser.cpp src\semantic.cpp src\preprocessor.cpp -o compiler_cpp.exe
+
+
+Java Compiler
+-------------
+cd compiler_java
+mingw32-make -f MakeFile
+@'
+public class Main {
+    public static void main(String[] args) {
+        int x = 5;
+        System.out.println(x);
+    }
+}
+'@ | .\compiler_java.exe
+
+Alternative direct build:
+g++ -Wall -Wextra -std=c++17 -Iinclude main.cpp src\token.cpp src\lexer.cpp src\parser.cpp src\semantic.cpp -o compiler_java.exe
+
+
+Web Interface
+-------------
+cd web_interface
+python -m pip install -r requirements.txt
+python app.py
+
+
+Java Program Execution Used By Web Interface
+--------------------------------------------
+javac -version
+java -version
+
+
+Return To Project Root
+----------------------
+cd ..

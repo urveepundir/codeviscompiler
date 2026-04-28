@@ -1,0 +1,77 @@
+public class Main {
+    public static void main(String[] args) {
+        int value = 10;
+        value = value + 5;
+        System.out.println("Value = " + value);
+    }
+}
+
+
+public class Main {
+    public static void main(String[] args) {
+        int x = 5
+        System.out.println(x);
+    }
+}
+
+
+public class Main {
+    public static void main(String[] args) {
+        int x = 5;
+        System.out.println(y);
+    }
+}
+
+
+public class Main {
+    public static void main(String[] args) {
+        String name = 5;
+    }
+}
+
+
+public class Main {
+    public static void main(String[] args) {
+        int x;
+        System.out.println(x);
+    }
+}
+
+
+public class Main {
+    public static void main(String[] args) {
+        int result = 10 / 0;
+        System.out.println(result);
+    }
+}
+
+
+public class Main {
+    public static void main(String[] args) {
+        arr[0] = 5;
+    }
+}
+
+
+public class Main {
+    public static void main(String[] args) {
+        int value = 10;
+        value[0] = 1;
+    }
+}
+
+
+public class Main {
+    public static void main(String[] args) {
+        int[] arr = new int[3];
+        arr[5] = 10;
+    }
+}
+
+
+public class Main {
+    public static void main(String[] args) {
+        int value = 10;
+        int value = 20;
+    }
+}

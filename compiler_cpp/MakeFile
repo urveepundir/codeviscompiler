@@ -1,0 +1,37 @@
+CXX = g++
+CXXFLAGS = -Wall -Iinclude
+TARGET = compiler_cpp.exe
+SRCDIR = src
+INCDIR = include
+
+SOURCES = main.cpp $(SRCDIR)/token.cpp $(SRCDIR)/lexer.cpp $(SRCDIR)/parser.cpp $(SRCDIR)/semantic.cpp $(SRCDIR)/preprocessor.cpp
+OBJECTS = main.o token.o lexer.o parser.o semantic.o preprocessor.o
+
+$(TARGET): $(OBJECTS)
+	$(CXX) $(OBJECTS) -o $(TARGET)
+
+main.o: main.cpp $(INCDIR)/lexer.h $(INCDIR)/parser.h $(INCDIR)/semantic.h $(INCDIR)/preprocessor.h
+	$(CXX) $(CXXFLAGS) -c main.cpp
+
+token.o: $(SRCDIR)/token.cpp $(INCDIR)/token.h
+	$(CXX) $(CXXFLAGS) -c $(SRCDIR)/token.cpp
+
+lexer.o: $(SRCDIR)/lexer.cpp $(INCDIR)/lexer.h $(INCDIR)/token.h
+	$(CXX) $(CXXFLAGS) -c $(SRCDIR)/lexer.cpp
+
+parser.o: $(SRCDIR)/parser.cpp $(INCDIR)/parser.h $(INCDIR)/token.h
+	$(CXX) $(CXXFLAGS) -c $(SRCDIR)/parser.cpp
+
+semantic.o: $(SRCDIR)/semantic.cpp $(INCDIR)/semantic.h $(INCDIR)/parser.h
+	$(CXX) $(CXXFLAGS) -c $(SRCDIR)/semantic.cpp
+
+preprocessor.o: $(SRCDIR)/preprocessor.cpp $(INCDIR)/preprocessor.h
+	$(CXX) $(CXXFLAGS) -c $(SRCDIR)/preprocessor.cpp
+
+clean:
+	del *.o $(TARGET)
+
+run: $(TARGET)
+	$(TARGET)
+
+.PHONY: clean run
